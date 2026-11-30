@@ -18,9 +18,9 @@ export default function CV() {
 
       <div className="cv-body">
 
-        {/* Column 1: Work Experience + Selected Projects + Technical Writing */}
+        {/* Column 1: Professional Experience + Selected Projects + Technical Writing */}
         <div className="cv-col">
-          <h2 className="cv-col-title">Work Experience</h2>
+          <h2 className="cv-col-title">Professional Experience</h2>
 
           <div className="cv-entry">
             <div className="cv-entry-title-row">
@@ -43,32 +43,37 @@ export default function CV() {
                 <span className="cv-entry-date">July 2022 – Oct 2024</span>
               </div>
 
-              <p className="cv-project-label">Provider Performance Agent</p>
+              <p className="cv-project-label">Multi-Agent Provider Analytics and Savings Modeling</p>
               <ul className="cv-entry-list">
-                <li>Built an agentic workflow with an orchestration agent and two subagents for document search and text-to-SQL tasks.</li>
-                <li>Built a text-to-SQL subagent that accepts natural language questions, invokes tools for different SQL clauses, and returns SQL compliant with business and database logic — including a data visualization tool for geographic queries.</li>
-                <li>Built a GEPA-based prompt tuning pipeline for the text-to-SQL subagent with a composite scoring metric based on cosine similarity between LLM-generated and gold SQL snippets; grew training data from 20 seed examples using a human-in-the-loop expansion process.</li>
-                <li>Enhanced the automated evaluation framework with a composite metric scoring the LLM judge on grade correctness and semantic similarity, then optimized the judge's prompt with GEPA.</li>
-                <li>Removed all AWS Bedrock and S3 dependencies, replacing them with Snowflake Cortex and Container Services to meet client environment requirements.</li>
+                <li>Designed and deployed a multi-agent GenAI system that routes each question to a RAG, text-to-SQL, or savings modeling agent, with prompt optimization (91% routing accuracy).</li>
+                <li>Migrated the entire system from AWS (Bedrock + S3) to Snowflake (Cortex + Container Services) to meet client environment requirements, and rebuilt the frontend on Streamlit-in-Snowflake with streaming results and persistent chat history that lets users reopen and continue past analyses.</li>
+                <li>Architected the text-to-SQL subagent as composable clause-level tools rather than end-to-end generation, enforcing business and database logic at composition time and integrating choropleth visualization for geographic queries.</li>
+                <li>Built a GEPA-based tuning pipeline scored on SQL cosine similarity, compressing the prompt-tuning cycle from weeks to days; bootstrapped training data from 20 seed examples per tool by using the current best prompt to generate candidates for human labeling.</li>
+                <li>Extended the text-to-SQL evaluation framework with a composite metric scoring the LLM judge on both grade correctness and reasoning alignment with ground truth.</li>
+                <li>Led design and delivery of a scenario modeling agent that estimates savings from shifting care to lower-cost nearby providers for any employer or plan as a self-serve conversation; the LLM plans and explains, while all savings math runs in deterministic, tested tools, so every figure is traceable to source data.</li>
+                <li>Built a repeated-run evaluation scorecard for the scenario modeling agent (arithmetic reconciliation, tool-call and argument consistency) to A/B test agent designs and select the production model, choosing Claude Opus 4.8 over the newer Opus 5 for more consistent tool use (62% vs. 38% identical across runs) and faster turns (20s vs. 35s median).</li>
+                <li>Hardened the agent for production: traced intermittent API failures to broken conversation state using turn-level failure logging, and moved provider matching into Snowflake (23M to 175K rows returned) to end out-of-memory failures.</li>
+                <li>Drove 88% user acceptance across 25 pilot users and lifted SQL accuracy from 22% to 83%.</li>
+                <li>Rolled out to production across 18 BCBS plans: 140+ plan users submitted for access, 50+ enabled to date.</li>
               </ul>
 
               <p className="cv-project-label">Sepsis Billing Fraud Analysis</p>
               <ul className="cv-entry-list">
-                <li>Built a data processing pipeline to create an event table capturing daily clinical events during sepsis admissions for thousands of patients.</li>
-                <li>Created vector embeddings and applied K-Means clustering to identify distinct types of sepsis admissions; summarized each cluster with an LLM using few-shot prompting and iterative physician feedback.</li>
-                <li>Results independently validated by insurers, who recovered $1.8 million in claim payments.</li>
+                <li>Led exploratory data analysis to identify trends in sepsis and pneumonia admissions and assessed data quality analysis on the claims data to determine if we have sufficient hospitals and admissions with the clinical traits required for the study population.</li>
+                <li>Partnered with physicians to refine the clinical rules that can be used to detect fraud on sepsis admission claims.</li>
+                <li>Designed and built a data processing pipeline to create an event table, which captured the daily clinical events during sepsis admissions for thousands of patients.</li>
+                <li>Engineered an unsupervised clustering pipeline on the event table. Generated vector embeddings via batch processing and applied K-Means to surface distinct sepsis admission archetypes. Summarized each labeled cluster using an LLM call by inputting the pre-embedding event sequences from patients in that cluster and prompting the LLM to describe the prevalence of lab tests, antibiotic usage, and vasopressor usage.</li>
+                <li>Improved the relevance and accuracy of LLM-generated summary by token optimization, few-shot prompting, and iterative feedback from physicians.</li>
+                <li>Results of the analysis were independently validated by insurers, who later recovered $1.8 million in claim payments.</li>
               </ul>
 
-              <p className="cv-project-label">Leadership & Team Development</p>
+              <p className="cv-project-label">Claims Analytics Text-to-SQL Agent</p>
               <ul className="cv-entry-list">
-                <li>Designed platform-agnostic agent architecture with abstraction layers for LLM providers, data sources, and deployment targets — adopted as baseline for two subsequent production systems without re-architecture.</li>
-                <li>Own all technical hiring for the GenAI team: designed Python and SQL coding challenges, screened 10+ candidates, and set team coding standards.</li>
-              </ul>
-
-              <p className="cv-project-label">Health Insurance Claims Database Agent</p>
-              <ul className="cv-entry-list">
-                <li>Built a text-to-SQL agent accepting natural language questions across a 15-table claims database, with query corrector and data analyzer subagents; achieved 85% accuracy and 90% consistency in evaluation.</li>
-                <li>Deployed on EC2 via FastAPI; built a Streamlit frontend for auth, prompt input, and result display. Supported DevOps to higher environments including production.</li>
+                <li>Owned the organization's first GenAI agent from design through production, setting the pattern later GenAI projects followed: a text-to-SQL agent that answers plain-English questions about a 15-table claims database, replacing analyst requests for ~10 power users.</li>
+                <li>Designed the agent as an orchestrated workflow of tools and subagents, with few-shot examples that keep generated SQL consistent with business and database rules, a query corrector, and access-control guardrails that check every query before it runs.</li>
+                <li>Built an automated evaluation framework with a hand-labeled ground-truth test set and an LLM judge, plus a dashboard tracking accuracy, consistency, latency, and user feedback; the agent reached 85% accuracy and 90% consistency.</li>
+                <li>Reduced response time from 65s to 20s by parallelizing independent steps, trimming prompt tokens, and making fewer ReAct subagent and LLM calls.</li>
+                <li>Deployed the agent as a FastAPI service on EC2 with a Streamlit frontend for login, authentication, and sessions, and worked with DevOps to promote it through higher environments to production.</li>
               </ul>
             </div>
           </div>
@@ -80,23 +85,15 @@ export default function CV() {
             </div>
             <p className="cv-entry-subtitle">Atlanta, GA</p>
             <div className="cv-entry-header">
-              <p className="cv-entry-role">Graduate Research Assistant</p>
+              <p className="cv-entry-role">Graduate Assistant, Health Analytics Group</p>
               <span className="cv-entry-date">Aug 2021 – July 2022</span>
             </div>
             <p className="cv-project-label">Pediatric Mental Health Treatment</p>
             <ul className="cv-entry-list">
-              <li>Developed a data-processing algorithm that reduced big clinical data processing runtime from 31 days to 4 hours.</li>
-              <li>Extracted 500 million rows of Medicaid claims data with SQL for 50 U.S. states to discover patterns in psychotherapy utilization for Medicaid-insured children.</li>
-              <li>Applied regression analysis and two-sample statistical tests to study costs and variations in mental health treatment across socioeconomic backgrounds.</li>
-            </ul>
-
-            <div className="cv-entry-header" style={{ marginTop: 'var(--s-4)' }}>
-              <p className="cv-entry-role">Graduate Research Assistant</p>
-              <span className="cv-entry-date">July 2021 – Aug 2021</span>
-            </div>
-            <ul className="cv-entry-list">
-              <li>Conducted regression analysis on Georgia Covid-19 data to study associations between socioeconomic factors and case/death/vaccination rates across 159 counties.</li>
-              <li>Developed 30+ interactive maps and 50+ temporal plots with Seaborn, Matplotlib, and Plotly.</li>
+              <li>Developed a data-processing algorithm that reduced the runtime of clinical data processing from 31 days to 4 hours.</li>
+              <li>Applied regression analysis and two-sample statistical tests to study costs and variations in mental health treatment for children from different socioeconomic backgrounds in Southeastern United States.</li>
+              <li>Extracted 500 million rows of Medicaid claims data with SQL from the Centers for Medicare and Medicaid Services (CMS) for 50 U.S. states to discover patterns in the utilization of psychotherapy services for Medicaid-insured children.</li>
+              <li>Improved the efficiency of data extraction process by 200% through testing and performance evaluation.</li>
             </ul>
           </div>
 
@@ -107,33 +104,24 @@ export default function CV() {
               <div className="cv-bullet" />
               <h3 className="cv-entry-title">DICOM Series Preparation Tool for 3D Cardiac Modeling</h3>
             </div>
-            <p className="cv-entry-subtitle">Python · March 2025 – Present</p>
+            <p className="cv-entry-subtitle">Python, JavaScript · March 2025 – Present</p>
             <ul className="cv-entry-list">
-              <li>Partnered with physicians at Cincinnati Children's Hospital Heart Institute to eliminate a manual DICOM preparation bottleneck — reduced per-case processing from 1–2 hours to under 5 seconds across batches of 200–600 files.</li>
-              <li>Built a Streamlit app with DCM processing modules that copy metadata from a reference DICOM, assign new UIDs, and support JPG and video conversion. Deployed to physicians' local machines; used daily.</li>
+              <li>Partnered with physicians at Cincinnati Children's Hospital Heart Institute to eliminate a manual DICOM preparation bottleneck in their 3D cardiac modeling workflow, translating clinical requirements into a Windows Desktop application that reduced per-case processing time from 1–2 hours to under 5 seconds across batches of 200–600 files.</li>
+              <li>Designed a flexible ingestion pipeline that accepts DICOM, JPG, or video inputs, normalizes them to DICOM, and propagates metadata (study, modality, institution, patient info) from a reference file while assigning new series and instance identifiers, producing Picture Archiving and Communication System (PACS)-ready outputs that link directly to existing patient studies.</li>
+              <li>Deployed the app to the local machines of the physicians at the Heart Institute, where it is in daily clinical use.</li>
             </ul>
           </div>
 
           <div className="cv-entry">
             <div className="cv-entry-title-row">
               <div className="cv-bullet" />
-              <h3 className="cv-entry-title">CDC Cruise Ship Covid-19 Spread Simulation</h3>
+              <h3 className="cv-entry-title">CDC Covid-19 Spread Simulation</h3>
             </div>
             <p className="cv-entry-subtitle">Python, R · Jan 2022 – April 2022</p>
             <ul className="cv-entry-list">
-              <li>Collaborated with CDC Quarantine and Border Health Services to simulate Covid-19 spread on cruise ships using an SIR model.</li>
-              <li>Launched an interactive R Shiny dashboard visualizing Covid-19 predictions for K-12 schools in Georgia to support DPH and school policy decisions.</li>
-            </ul>
-          </div>
-
-          <div className="cv-entry">
-            <div className="cv-entry-title-row">
-              <div className="cv-bullet" />
-              <h3 className="cv-entry-title">NBA Game Outcome Prediction</h3>
-            </div>
-            <p className="cv-entry-subtitle">Python · Feb 2021 – May 2021</p>
-            <ul className="cv-entry-list">
-              <li>Employed random forest, logistic regression, and SVM models to study home court effects across pre- and post-pandemic games; tuned with grid search cross-validation for 85% accuracy.</li>
+              <li>Launched an interactive web dashboard supported by a simulation model with R Shiny to visualize Covid-19 cumulative and daily case predictions in K-12 schools in Georgia to help Georgia DPH and school decision-makers adjust Covid-19 policy in schools.</li>
+              <li>Collaborated with Georgia Department of Public Health (DPH) to simulate the spread of Covid-19 Omicron Variant in K-12 school settings.</li>
+              <li>Validated Covid-19 simulation model by assessing the prediction accuracy of the model with data from Georgia public schools in the city, suburb, and rural areas.</li>
             </ul>
           </div>
 
